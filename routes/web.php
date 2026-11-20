@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\KategoriController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -27,3 +28,6 @@ Route::post('backend/logout', [LoginController::class, 'logoutBackend'])->name('
 // Route::get('backend/user', [UserController::class, 'index'])->middleware('auth');
 
 Route::resource('backend/user', UserController::class, ['as' => 'backend'])->middleware('auth');
+
+// Kategori
+Route::resource('backend/kategori', KategoriController::class, ['as' => 'backend'])->middleware('auth');
