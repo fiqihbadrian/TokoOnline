@@ -267,5 +267,33 @@
             });
         });
     </script>
+    <script>
+        //preview foto
+        function previewFoto() {
+            const foto = document.querySelector('input[name="foto"]').files[0];
+            const fotoPreview = document.querySelector('.foto-preview');
+            if (!foto) return;
+            fotoPreview.style.display = 'block';
+            const fotoReader = new FileReader();
+            fotoReader.readAsDataURL(foto);
+            fotoReader.onload = function(fotoEvent) {
+                fotoPreview.src = fotoEvent.target.result;
+                fotoPreview.style.width = '100%';
+            }
+        }
+    </script>
+    <script src="{{ asset('ckeditor/ckeditor.js') }}"></script>
+<!-- <script
+src="https://cdn.ckeditor.com/ckeditor5/30.0.0/classic/ckeditor.js"></script> -->
+    <script>
+    // CKEditor hanya dijalankan jika elemen #ckeditor ada di halaman
+    if (document.querySelector('#ckeditor')) {
+        ClassicEditor
+            .create(document.querySelector('#ckeditor'))
+            .catch(error => {
+            console.error(error);
+        });
+    }
+    </script>
 </body>
 </html>
